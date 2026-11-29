@@ -374,25 +374,10 @@ def research_page(view, r, manifest):
     pages = {"prediction": prediction, "episodes": episodes, "vix": vix_comparison, "backtest": backtest}
     sources = [row for row in manifest["coverage"] if row["dataset"] in {
         "tsx_total_return", "canada_bond_total_return", "fred_vix"}]
-    source_rows = [[s["dataset"] + ".csv", s["security"], s["field"], s["last"], s["status"]] for s in sources]
     basis_warning = next((s["status"] for s in sources if s.get("basis_break_date")), None)
     return [html.P(f"Holdout · {day(hold.index[0])} – {day(hold.index[-1])}", className="research-period"),
             html.P(f"TSX total-return data: {basis_warning}. Refresh data to reload the fixed-start history.",
                    role="status") if basis_warning else None,
             *pages[view](r),
-            html.Details([html.Summary("Trace the data and reproduce the results"),
-                          table(["Local source file", "Instrument / distributor", "Field", "Last source date",
-                                 "Status"], source_rows),
-                          html.P("The audit bundle includes dated source levels, component scores and weights, "
-                                 "sentiment groups, realized outcomes, forecasts, the trade ledger and source-file hashes. "
-                                 "Join the files on date. Returns and volatility in the CSVs are decimals."),
-                          html.P("Forecast averages use only outcomes completed by December 31, 2019. "
-                                 "Each rebuild records its training fingerprint and exact group means "
-                                 "in calibration.json. Changes to historical inputs can change these means."),
-                          html.P([html.A("Bloomberg Canada Aggregate factsheet",
-                                         href="https://assets.bbhub.io/professional/sites/27/Canada-Aggregate-Index.pdf"),
-                                  " · ", html.A("Cboe daily VIX history",
-                                               href="https://www.cboe.com/tradable_products/vix/vix_historical_data/")])],
-                         className="quote-details"),
             html.Div(download("Download complete audit bundle (ZIP)", "holdout-audit.zip"),
                      className="download-links")]
