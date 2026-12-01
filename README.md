@@ -1,22 +1,30 @@
 # Canadian Fear and Greed Index
 RSM434 Financial Trading Strategies University of Toronto & Scotiabank industry project
 
+Goal: Can a sentiment index built from Canadian market data, updated automatically, tell
+us something useful about future returns or risk — beyond what a simple volatility measure already
+tells us?
+
 ## Start here
 Keep the extracted project folder together. Open it in VS Code and run this command in a PowerShell terminal:
 
 ```powershell
 python runtostartindex.py
 ```
+Or just run that py file in vscode. Make sure Bloomberg is signed in and the other files are in the same window.
 
-Open http://127.0.0.1:8050 and keep the terminal open. Python 3.10-3.13 is supported. Python 3.12 is recommended.
+Open the locally hosted link - http://127.0.0.1:8050 and keep the terminal open. Python 3.10-3.13 is supported. Python 3.12 is recommended.
 The launcher finds a supported interpreter, creates a local .venv, and installs the required package versions there.
 This is the only script you need to run. The dashboard refreshes sources and builds the index when it starts. Use **Refresh data** to request another refresh.
 
+Hosted link with frozen data: https://feargreed-delta.vercel.app/
+
+&& if needed (shouldn't be)
 For the configured F5 shortcut, open **support/Canadian-Fear-and-Greed.code-workspace** in VS Code. It opens the repository root and loads the launch settings. The relocated support/.vscode files are reference templates; VS Code does not discover them automatically.
 
 In VS Code, select **Python: Select Interpreter**, then choose **.venv/Scripts/python.exe**.
 Package installation and execution must use the same interpreter. Packages installed in Anaconda are separate from Python 3.14.
-The **index_engine** folder contains the project code. Keep it beside **runtostartindex.py**.
+The **index_engine** folder contains the project code. Keep it beside **runtostartindex.py**. ** &&
 
 ## Optional commands
 | Task | PowerShell command |
@@ -58,7 +66,7 @@ Read the calculation in **index_engine/buildindicatorsfromdata.py**, then **inde
 **index_engine/chartsdesign.py** draws charts, **index_engine/liverefresh.py** retrieves data, and **index_engine/service.py** schedules refreshes.
 
 Generated folders are excluded from Git. **.venv** holds installed packages, **data-access-results** holds downloads, and **index-results** holds index CSVs and charts.
-Keep downloaded inputs if you need offline use. Outputs can be rebuilt from those inputs.
+Keep downloaded inputs if you need offline use.
 
 ## Methodology
 Seven signals measure momentum, new highs minus lows, advancing/declining breadth, put/call, volatility, credit spreads, and stock-minus-bond total returns.
